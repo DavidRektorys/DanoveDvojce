@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daňové dvojče</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Daňové dvojče – Vyrovnáš státní rozpočet?">
+<meta property="og:description" content="Měň daně a výdaje a zkus vyrovnat český státní rozpočet. Zahraj si Daňové dvojče přímo v prohlížeči.">
+<meta property="og:url" content="https://rektorys.com/projects/danove-dvojce/danove-dvojce.html">
+<meta property="og:image" content="https://rektorys.com/projects/danove-dvojce/danove-dvojce-share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daňové dvojče. Vyrovnáš státní rozpočet? Graf porovnává příjmy a výdaje.">
+<style>
+:root{font:16px system-ui;color:#18233b;background:#eef2f8;--ink:#111d34;--blue:#214cb7;--muted:#526079}
+*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #d8e0ee}header div,main{max-width:1120px;margin:auto;padding:18px 22px}header div{display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:1.14rem}a{color:var(--blue)}.hero{background:var(--ink);color:white;border-radius:23px;padding:clamp(22px,5vw,52px);margin:12px 0 24px;background-image:radial-gradient(ellipse at top right,#234a8c,transparent 65%)}.eyebrow{color:#a8c9ff;font-weight:700;letter-spacing:.06em}h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;letter-spacing:-.055em;margin:.25em 0}h2,h3,p{margin:0 0 10px}.hero p{max-width:640px;color:#dbe6fa}.hero button{margin:10px 5px 0 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px, .58fr);gap:24px;align-items:start}.panel,article{background:white;border:1px solid #d8e0ee;border-radius:17px;padding:19px}.sidebar{position:sticky;top:16px}.label,small{color:var(--muted);font-size:.875rem}.number{font-size:2.65rem;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.change{color:#225947;font-weight:700}.negative{color:#9b3024}.tabs{display:flex;gap:8px;margin:13px 0}.cards{display:grid;gap:12px}article h3{font-size:1rem}article p{color:var(--muted);font-size:.94rem}.choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}button{cursor:pointer;font:inherit;font-weight:650;font-size:.9rem;border:1px solid #bac9e4;border-radius:9px;padding:9px 12px;background:white;color:var(--ink)}button:hover{background:#e5edff}button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover,button[aria-pressed=true]:hover{background:#193e98}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bf6a00;outline-offset:3px}.sidebar .primary{width:100%;margin:12px 0 8px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.87rem}td,th{padding:6px 2px;border-bottom:1px solid #e5eaf3;text-align:right}td:first-child,th:first-child{text-align:left}progress{width:100%;height:13px;accent-color:var(--blue)}ul{margin:8px 0;padding-left:20px}details{margin:12px 0}summary{cursor:pointer;font-weight:650}footer{margin:25px 0;color:var(--muted)}dialog{width:min(560px,calc(100% - 30px));max-height:85vh;border:1px solid #bac9e4;border-radius:18px;padding:24px;color:var(--ink)}dialog::backdrop{background:#101b35aa}dialog input{width:100%;padding:8px;margin:9px 0;font:inherit} .actions{display:flex;flex-wrap:wrap;gap:8px}.warn{color:#9b3024}@media(max-width:760px){.layout{grid-template-columns:1fr;gap:16px}.sidebar{position:static;grid-row:1}header div,main{padding:12px}.panel,article{padding:15px}} 
+
+.tabs{gap:0;margin:18px 0 14px;border-bottom:2px solid #b8c8e4}
+.tabs button{flex:1;padding:15px 12px;border-radius:12px 12px 0 0;border:0;background:#dce5f5;font-size:1rem;color:#405271}
+.tabs button[aria-selected=true]{background:#214cb7;color:#fff}
+.card-head,.range-labels{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card-head output{font-weight:800;color:#214cb7;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.range-wrap{position:relative;padding:0 1px}
+.range-wrap input{width:100%;height:32px;margin:0;accent-color:#214cb7;cursor:pointer;display:block}
+.range-wrap i{position:absolute;top:6px;bottom:6px;width:2px;background:#627191;pointer-events:none;opacity:.65}
+.range-labels{color:var(--muted);font-size:.875rem}
+#cards article{padding:16px 18px}
+.right{min-width:0}.sidebar{position:static}
+.impacts{margin-top:14px}.impact{padding:10px 0;border-top:1px solid #e5eaf3}.impact p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
+.impact strong{font-size:.92rem}.impact.hot strong{color:#9b3024}
+@media(max-width:760px){.right{display:contents}.sidebar{grid-row:1}.impacts{grid-row:3}.card-head{flex-wrap:wrap;row-gap:0}}
+.balance-deficit{color:#9b3024}.balance-surplus{color:#176345}
+.mail-action{display:inline-block;font-weight:700;padding:8px 0}.mail-help{margin:4px 0 12px}
+dialog hr{border:0;border-top:1px solid #d8e0ee;margin:17px 0}
+dialog textarea{width:100%;margin-top:6px;font:inherit;padding:8px;resize:vertical}
+.close-form{position:absolute;top:12px;right:12px}.close-modal{font-size:1.5rem;line-height:1;padding:6px 10px}#result-title{padding-right:42px}
+.strategies{margin-top:14px}.strategies p,.strategy-changes{font-size:.9rem}
+.strategy-item{padding:12px 0}.strategy-item+.strategy-item{border-top:1px solid #e5eaf3}
+.strategy-item button{margin-top:8px}.strategy-changes,.budget-timing{margin:6px 0 10px}
+.strategy-delta{font-weight:700;color:var(--ink)}.strategy-item h3{margin-bottom:4px}
+.shared-summary{margin:0 0 18px}.shared-summary h2{font-size:1.15rem}
+.budget-timing{padding-top:8px;border-top:1px solid #e5eaf3}.budget-timing p:last-child{margin-bottom:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.presets button{font-size:.875rem}
+@media(max-width:760px){.strategies{grid-row:4}}
+.category-title{display:flex;align-items:center;gap:8px}.category-title h3{margin:0}
+.category-help{flex:none}
+.category-help button{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e6edfa;color:#214cb7;padding:0}
+.category-help button:hover,.category-help button:focus-visible{background:#214cb7;color:#fff}
+#cards .card-head{position:relative}
+#cards .help-text{display:none;position:absolute;z-index:4;inset-inline-start:0;top:calc(100% + 5px);width:min(350px,calc(100% - 32px));margin:0;padding:12px 15px;border:1px solid #446085;border-radius:10px;background:#172943;color:white;box-shadow:0 8px 24px #10213a38;line-height:1.45}
+#cards .card-head:has(.category-help button:hover,.category-help button:focus-visible) .help-text{display:block}
+#cards .help-text::before{content:"";position:absolute;top:-6px;left:18px;width:10px;height:10px;background:#172943;transform:rotate(45deg)}
+.credits{margin-top:24px;padding-top:16px;border-top:1px solid #cbd7eb}
+</style>
+<main>
+<section class="hero">
+<h1>Daňové dvojče: vyrovnej státní rozpočet</h1>
+<p>Schodek 386 miliard je katastrofa! Zvládneš to líp? Vyrovnej rozpočet a pošli svůj návrh vládě.</p>
+</section>
+<p id="link-note" role="status"></p>
+<section class="panel shared-summary" id="shared-summary" aria-labelledby="shared-title" hidden>
+<h2 id="shared-title">Sdílený návrh rozpočtu</h2>
+<p id="shared-balance"></p>
+<ul id="shared-changes"></ul>
+</section>
+<div class="layout">
+<section aria-labelledby="measures">
+<h2 id="measures">Rozpočtová opatření</h2>
+<div class="tabs" role="tablist" aria-label="Strana rozpočtu">
+<button id="income-tab" role="tab" aria-selected="true" aria-controls="cards">Příjmy</button>
+<button id="expense-tab" role="tab" aria-selected="false" aria-controls="cards" tabindex="-1">Výdaje</button>
+</div>
+<p class="label" id="range-help"></p>
+<div id="cards" role="tabpanel" aria-labelledby="income-tab"></div>
+</section>
+<div class="right">
+<aside class="panel sidebar" aria-labelledby="budget">
+<h2 id="budget">Tvůj rozpočet</h2><div id="totals"></div>
+<button class="primary" id="open-share">Sdílet výsledek</button><button id="reset">Obnovit vládní návrh</button>
+</aside>
+<section class="panel impacts" aria-labelledby="impacts-title">
+<h2 id="impacts-title">Možné dopady tvých změn</h2>
+<p class="label">Orientační následky podle směru a velikosti změny.</p>
+<div id="impacts"></div>
+</section>
+<section class="panel strategies" aria-labelledby="strategy-title">
+<h2 id="strategy-title">Rozpočtové strategie</h2>
+<p class="label">Každá strategie nahradí tvoje úpravy vlastním balíčkem. Pak ho můžeš doladit.</p>
+<p id="strategy-status" role="status"></p>
+<div id="strategies"></div>
+<button type="button" id="undo-strategy" hidden>Vrátit předchozí návrh</button>
+<p class="label">Částky u reforem jsou modelové. Hra ukazuje jeden rozpočtový rok.</p>
+</section>
+</div>
+</div>
+<footer id="zdroje"><h2>Zdroje a výpočet</h2>
+<details>
+<summary>Jak se počítají nové rozpočtové strategie</summary>
+<p><strong>Dálnice formou PPP.</strong> V modelu by stát za běžné výstavby platil 12 mld. Kč ve čtyřech stejných ročních splátkách. Při PPP stavbu předfinancuje soukromý partner, takže hra započítá o 3 mld. Kč nižší výdaje v jednom roce výstavby. Po otevření by stát v tomto scénáři platil 0,9 mld. Kč ročně po 25 let za dostupnost, provoz a údržbu. Budoucí platby se do salda hraného roku nepromítají. Obě částky jsou herní předpoklady. U skutečné D4 mezi Příbramí a Pískem ministerstvo vyčíslilo platby za dostupnost na 17,8 mld. Kč v čisté současné hodnotě. <a href="https://md.gov.cz/Media/Media-a-tiskove-zpravy/Dostavba-dalnice-D4-mezi-Pribrami-a-Piskem-formou">Podmínky koncese D4</a></p>
+<p><strong>Zrušení časového testu.</strong> Model předpokládá, že by po zachování ostatních osvobození přibylo ročně 20 mld. Kč realizovaných zisků z prodeje cenných papírů a 30 mld. Kč z nemovitostí. Jde o předpoklady scénáře. Při modelové sazbě 15 % a podílu státu 63,84 % vychází 4,788 mld. Kč pro státní rozpočet. Při polovičním až jedenapůlnásobném objemu zisků vychází 2,4 až 7,2 mld. Kč. Model zachovává limit 100 000 Kč u cenných papírů i výjimky pro vlastní bydlení. U starších nemovitostí zahrnuje i případy s pětiletým testem. <a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/fyzicke-osoby/ostatni">Pravidla pro nemovitosti</a> · <a href="https://financnisprava.gov.cz/cs/financni-sprava/media-a-verejnost/tiskove-zpravy-gfr/tiskove-zpravy-2026/danove-novinky-pro-rok-2026">Pravidla pro cenné papíry</a> · <a href="https://financnisprava.gov.cz/cs/dane/kraje-a-obce/danove-prijmy-kraju-a-obci/rozpoctove-urceni-dani/danove-prijmy-rozpoctu-kraju-a-obci-dle-zakona-o-rozpoctovem-urceni-dani">Rozdělení daně v roce 2026</a></p>
+<p><strong>Spoluúčast na veřejných VŠ.</strong> Z údajů ČSÚ bereme zaokrouhlený modelový základ 297 tisíc studentů. Poplatek 15 000 Kč za rok dává hrubý potenciál 4,455 mld. Kč. Po modelových úlevách ve výši 15 % zůstává 3,787 mld. Kč. Poplatky vybírají školy a o stejnou částku se v tomto scénáři sníží příspěvek státu. <a href="https://csu.gov.cz/docs/107508/ec4a812a-40c2-2693-b736-064008e845ee/23006126a.pdf?version=1.0#page=26">Statistiky ČSÚ za rok 2025</a></p>
+<p><strong>Omezení dotací velkým firmám.</strong> Referenční základ tvoří 57,33 mld. Kč neinvestičních transferů podnikatelům ve schváleném rozpočtu 2024. Model počítá s tím, že polovina této širší kategorie připadá na zrušitelné tuzemské programy pro velké firmy a že se zruší 60 % z této části. Výsledkem je hrubá úspora 17,199 mld. Kč po doběhnutí smluv. Model nezapočítává evropské prostředky ani úhrady za veřejné služby. <a href="https://mfcr.cz/assets/attachments/2024-10-15_Zprava-o-plneni-statniho-rozpoctu-Ceske-republiky-za-1-pololeti-2024.pdf#page=73">Rozpočtová tabulka MF</a></p>
+<p><strong>Prodej státních podílů.</strong> Mezi další firmy k posouzení patří Letiště Praha, ČEPRO, MERO ČR a THERMAL-F. U strategické infrastruktury připadá v úvahu například menšinový podíl se zachováním kontroly státu. Herní částka 250 mld. Kč představuje jednorázový příjem z modelového balíčku. <a href="https://mfcr.cz/assets/attachments/2025-06-03_Info-106-99-MF-27235-2025-74.pdf#page=1">Přehled společností Ministerstva financí</a></p>
+</details>
+<p>Výchozí částky vycházejí z vládního návrhu na rok 2027. Příjmy odpovídají tabulce D06/1, výdaje rozpočtovým kapitolám z přílohy č. 3 s důchody vyčleněnými podle D06/2. Menší kapitoly jsou sloučené. <a href="https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026/rekordni-investice-dostupnejsi-zdravotnictvi-vyssi-65534" target="_blank" rel="noopener">Rozpočtová dokumentace MF ČR</a></p>
+<p>Předvolby a nová opatření používají ilustrativní rozpočtové dopady. Například předvolba základní DPH používá růst sazby jen na modelových 70 % výnosu DPH. Předvolba nižší sazby daně z příjmů fyzických osob používá změnu jen na modelových 70 % výnosu této daně. Nová opatření se přičítají samostatně. Při kombinování se změnami souvisejících posuvníků model neodečítá možné překryvy.</p>
+<p>Model přímo mění rozpočtové částky. Hodnota 80 % na daňovém posuvníku představuje původní plánovaný výnos, 100 % představuje 125 % tohoto výnosu. Výše daňové sazby ani reakce ekonomiky se nepočítají. U výdajů odpovídá 50 % vládnímu návrhu a 100 % jeho dvojnásobku. Nedaňové a kapitálové příjmy i přijaté transfery mají maximum na úrovni vládního návrhu. Hra umožňuje měnit i zákonem nebo smluvně vázané položky, například důchody a obsluhu dluhu.</p>
+<p class="credits">Vytvořeno 2026 - David Rektorys<br><a href="mailto:david@rektorys.com">david@rektorys.com</a></p></footer>
+</main>
+<dialog id="result" aria-labelledby="result-title"><form method="dialog" class="close-form"><button class="close-modal" aria-label="Zavřít okno sdílení">×</button></form><h2 id="result-title">Sdílet výsledek</h2><p class="label">Odkaz uchovává tvoje nastavení.</p>
+<label for="share">Odkaz na tento návrh</label><input id="share" readonly>
+<div class="actions"><button class="primary" id="copy">Kopírovat odkaz</button><form method="dialog"><button>Pokračovat v úpravách</button></form></div><p id="copy-status" role="status"></p>
+<hr>
+<a class="mail-action" id="send-proposal">Odeslat návrh na Ministerstvo financí</a>
+<p class="label mail-help">Otevře rozepsaný e-mail s celkovou bilancí a seznamem změn. Před odesláním ho můžeš upravit.</p>
+<details><summary>Zobrazit text návrhu pro ruční odeslání</summary><label class="label" for="proposal-text">Text pro podatelna@mf.gov.cz</label><textarea id="proposal-text" readonly rows="7"></textarea></details>
+</dialog>
+<script>
+const billion = 1e9;
+const government = { income: 2198649791455, expense: 2584649791455 };
+const income = [
+  ['socialTax','Sociální pojistné',923396376053,'Vyšší odvody mohou zdražit práci nebo snížit čisté mzdy.','Nižší odvody mohou ulevit zaměstnancům nebo firmám, ale sníží příjmy na sociální zabezpečení.',80],
+  ['vat','DPH',448700000000,'Pokud vyšší výnos zajistí vyšší sazby, zboží a služby mohou zdražit. Nespokojenost domácností může růst.','Nižší sazby mohou zmírnit tlak na ceny, pokud obchodníci promítnou úsporu zákazníkům.',80],
+  ['corporate','Daň z příjmů firem',226600000000,'Vyšší zdanění může omezit peníze firem na investice nebo výplaty zisku.','Nižší zdanění může firmám ponechat více prostředků na investice nebo výplaty zisku.',80],
+  ['personal','Daň z příjmů fyzických osob',216200000000,'Vyšší zátěž může snížit čisté příjmy a vyvolat odpor zaměstnanců či podnikatelů.','Nižší zátěž může lidem ponechat více peněz na spotřebu nebo úspory.',80],
+  ['excise','Spotřební daně a další daně ze zboží a služeb',174548000000,'Pokud výnos zvýší sazby, část dopadu se může projevit v cenách paliv, tabáku či alkoholu.','Nižší zdanění vybraného zboží může snížit jeho cenu nebo oslabit motivaci k nižší spotřebě.',80],
+  ['otherTax','Ostatní daně a poplatky',33308061532,'Vyšší výnos může znamenat dražší správní služby nebo vyšší odvody ve vybraných odvětvích.','Nižší poplatky mohou zlevnit některé služby nebo ulevit dotčeným odvětvím.',80],
+  ['transfers','Přijaté transfery',129977183009,'','Výpadek transferů může omezit financování projektů, které na nich závisejí.'],
+  ['nonTax','Nedaňové příjmy',38441401861,'','Nižší nedaňové příjmy mohou znamenat výpadek výnosů z majetku nebo plateb za služby.'],
+  ['capital','Kapitálové příjmy',7478769000,'','Menší příjem z prodeje majetku snižuje jednorázové příjmy, ale může zachovat majetek státu.']
+];
+const expense = [
+  ['pensions','Důchody',762783873534,'Vyšší důchody mohou zlepšit životní úroveň seniorů a zvýšit dlouhodobé výdaje státu.','Omezení důchodových dávek může snížit životní úroveň seniorů a vyvolat silný společenský odpor.'],
+  ['treasury','Všeobecná pokladní správa',298702190154,'Více prostředků může posílit rezervy nebo financování transferů z centrálního rozpočtu.','Škrty mohou omezit rezervy a centrálně financované platby, včetně transferů jiným rozpočtům.'],
+  ['education','Školství, mládež a tělovýchova',292102914304,'Více prostředků může podpořit výuku, kapacitu škol nebo investice do vybavení.','Školy a univerzity mohou omezit provoz, investice nebo podporu žáků a studentů.'],
+  ['social','Práce a sociální věci bez důchodů',268200350443,'Navýšení může rozšířit sociální služby, dávky nebo podporu zaměstnanosti.','Změny mohou snížit dostupnost dávek, sociálních služeb nebo podpory zaměstnanosti.'],
+  ['defense','Obrana',190856884624,'Armáda může investovat více do vybavení, výcviku a připravenosti.','Mohou se odložit nákupy vybavení nebo omezit výcvik, což může oslabit připravenost armády.'],
+  ['transport','Doprava',162437358857,'Více peněz může urychlit opravy nebo nové dopravní projekty.','Může se odložit výstavba nebo údržba silnic a železnic.'],
+  ['debt','Obsluha státního dluhu',129966880286,'Vyšší částka může pokrýt růst úrokových nákladů. Pouhé navýšení této položky nesnižuje jistinu dluhu.','Úroky a smluvní závazky nelze jednostranně snížit. Nedodržení plateb by mohlo ohrozit schopnost státu půjčovat si.'],
+  ['interior','Vnitro',128832038408,'Navýšení může posílit personál nebo vybavení policie, hasičů a úřadů.','Policie, hasiči nebo úřady mohou mít méně prostředků na personál, provoz a vybavení.'],
+  ['economy','Hospodářství',71399184577,'Navýšení může podpořit energetické a průmyslové projekty nebo pomoc podnikům.','Může se omezit podpora podniků, energetiky či průmyslových investic.'],
+  ['agriculture','Zemědělství',66573456224,'Více prostředků může podpořit zemědělce, péči o krajinu nebo hospodaření s vodou.','Škrty mohou zasáhnout zemědělské programy, péči o krajinu nebo vodohospodářské projekty.'],
+  ['justice','Spravedlnost',43203486793,'Více prostředků může posílit kapacitu soudů a vězeňské služby.','Menší rozpočet může prodloužit soudní řízení nebo omezit kapacitu vězeňské služby.'],
+  ['finance','Finance',29158044365,'Více prostředků může posílit správu daní, celní kontroly nebo modernizaci systémů.','Zasažen může být provoz finanční a celní správy včetně kapacity kontrol.'],
+  ['regional','Místní rozvoj',21223283535,'Více prostředků může podpořit dostupné bydlení a investice v regionech.','Obce a regiony mohou přijít o část podpory bydlení, obnovy nebo místních investic.'],
+  ['environment','Životní prostředí',20961187839,'Navýšení může urychlit péči o přírodu nebo opatření proti suchu a povodním.','Může se zpomalit ochrana přírody nebo realizace opatření proti suchu a povodním.'],
+  ['culture','Kultura',19256771554,'Navýšení může rozšířit kulturní programy nebo podpořit obnovu památek.','Instituce mohou omezit program, péči o památky nebo podporu kulturních akcí.'],
+  ['health','Kapitola zdravotnictví',13041240751,'Více peněz může posílit prevenci nebo investice spravované ministerstvem.','Mohou se omezit programy placené ministerstvem, například prevence nebo investice. Kapitola pokrývá jen část financování zdravotnictví.'],
+  ['foreign','Zahraniční věci',10510272658,'Více prostředků může rozšířit konzulární služby nebo zahraniční spolupráci.','Může se omezit provoz zastupitelských úřadů nebo zahraniční spolupráce.']
+];
+const otherExpense = government.expense - expense.reduce((sum,[,,amount])=>sum+amount,0);
+expense.push(['otherExpense','Ostatní výdajové kapitoly',otherExpense,'Více prostředků může posílit výzkum, sport, státní rezervy nebo provoz menších úřadů.','Škrty mohou zasáhnout výzkum, státní rezervy, sport nebo činnost menších úřadů.']);
+
+const explanations = {
+  socialTax: 'Odvody, které do státního rozpočtu platí zaměstnanci, zaměstnavatelé a podnikatelé. Pomáhají financovat například důchody a nemocenské dávky.',
+  vat: 'Daň z přidané hodnoty je součástí ceny většiny zboží a služeb. Tady vidíš část celkového výnosu DPH, která připadá státnímu rozpočtu.',
+  corporate: 'Daň, kterou firmy odvádějí ze svého zdanitelného zisku. Rozpočet tu počítá jen s částí výnosu, která připadne státu.',
+  personal: 'Daň z příjmů lidí, například ze zaměstnání, podnikání nebo nájmu. Číslo ukazuje podíl státního rozpočtu na jejím výnosu.',
+  excise: 'Daně a poplatky spojené s vybraným zbožím a službami. Patří sem například spotřební daně z paliv, tabáku a alkoholu.',
+  otherTax: 'Menší daňové příjmy a poplatky, které hra neuvádí zvlášť. Patří mezi ně například některé správní poplatky.',
+  transfers: 'Peníze, které stát dostane z jiných rozpočtů, například z Evropské unie. Často jsou určené na konkrétní programy nebo projekty.',
+  nonTax: 'Příjmy mimo daně, například výnosy z majetku, platby za některé služby nebo pokuty. Zdroje v této skupině se od sebe dost liší.',
+  capital: 'Především jednorázové příjmy z prodeje majetku nebo jiných aktiv státu. Název téhle položky označuje příjmy z majetku státu.',
+  pensions: 'Peníze na starobní, invalidní a pozůstalostní důchody. Hra je ukazuje zvlášť, abys viděl jejich velikost přímo.',
+  treasury: 'Společná rozpočtová kapitola pro rezervy a platby, které stát spravuje centrálně. Patří sem například některé převody do jiných veřejných rozpočtů.',
+  education: 'Peníze v kapitole ministerstva školství. Financují například školy, vysoké školy a vzdělávací programy.',
+  social: 'Výdaje kapitoly práce a sociálních věcí po odečtení důchodů. Patří sem například některé dávky a programy na podporu zaměstnanosti.',
+  defense: 'Peníze v kapitole ministerstva obrany. Hradí se z nich například provoz armády, platy, výcvik a nákup vybavení.',
+  transport: 'Rozpočet kapitoly dopravy. Podporuje například výstavbu, opravy a provoz dopravní infrastruktury.',
+  debt: 'Peníze na obsluhu státního dluhu, hlavně na úroky. Jde o náklad na půjčené peníze.',
+  interior: 'Rozpočet kapitoly vnitra. Zahrnuje například prostředky pro policii, hasiče a další činnosti veřejné správy.',
+  economy: 'Výdaje kapitoly hospodářství. Pokrývají například programy pro energetiku, průmysl a podnikání.',
+  agriculture: 'Peníze kapitoly zemědělství. Platí se z nich například podpora zemědělců, lesního hospodářství a péče o vodu.',
+  justice: 'Rozpočet kapitoly spravedlnosti. Financuje například soudy, věznice a další služby justice.',
+  finance: 'Výdaje kapitoly ministerstva financí. Zahrnují například fungování finanční a celní správy.',
+  regional: 'Peníze kapitoly místního rozvoje. Podporují například bydlení, rozvoj regionů nebo projekty obcí.',
+  environment: 'Peníze kapitoly životního prostředí. Financují například ochranu přírody a programy proti suchu nebo znečištění.',
+  culture: 'Výdaje kapitoly kultury. Patří sem například podpora kulturních institucí, umění a péče o památky.',
+  health: 'Peníze, které prochází kapitolou ministerstva zdravotnictví, například na prevenci a vybrané investice. Velká část péče se financuje zvlášť přes zdravotní pojišťovny.',
+  foreign: 'Rozpočet kapitoly zahraničních věcí. Hradí se z něj například provoz ambasád, konzulární služby a mezinárodní spolupráce.',
+  otherExpense: 'Součet menších kapitol, které hra neukazuje samostatně. Patří sem například některé úřady a instituce pro výzkum, sport nebo státní rezervy.'
+};
+
+const presets = {
+  socialTax: ['Snížit výnos odvodů o 3 %',77.6],
+  vat: ['Zvýšit základní DPH z 21 % na 23 %',85.33],
+  corporate: ['Zvýšit výnos daně ze zisku o 10 %',88],
+  personal: ['Snížit základní sazbu z 15 % na 12 %',68.8],
+  excise: ['Zvýšit výnos spotřebních daní o 10 %',88],
+  otherTax: ['Zvýšit výnos daní a poplatků o 5 %',84],
+  transfers: ['Počítat s výpadkem 5 % transferů',95],
+  nonTax: ['Snížit příjmy z poplatků a služeb o 5 %',95],
+  capital: ['Omezit prodeje státního majetku o čtvrtinu',75],
+  pensions: ['Zvýšit výdaje na důchody o 2 %',51],
+  treasury: ['Zmenšit kapitolu pokladní správy o 5 %',47.5],
+  education: ['Přidat školství 5 %',52.5],
+  social: ['Přidat sociální oblasti 5 %',52.5],
+  defense: ['Přidat obraně 10 %',55],
+  transport: ['Odložit výdaje ve výši 10 % kapitoly',45],
+  debt: ['Počítat s růstem úrokových nákladů o 5 %',52.5],
+  interior: ['Přidat vnitru 5 % na provoz a vybavení',52.5],
+  economy: ['Snížit výdaje kapitoly hospodářství o 10 %',45],
+  agriculture: ['Snížit výdaje kapitoly zemědělství o 5 %',47.5],
+  justice: ['Přidat justici 5 %',52.5],
+  finance: ['Snížit výdaje kapitoly financí o 5 %',47.5],
+  regional: ['Přidat místnímu rozvoji 10 %',55],
+  environment: ['Přidat na ochranu životního prostředí 10 %',55],
+  culture: ['Přidat kultuře 5 %',52.5],
+  health: ['Přidat kapitole zdravotnictví 10 %',55],
+  foreign: ['Snížit zahraniční výdaje o 5 %',47.5],
+  otherExpense: ['Snížit ostatní kapitoly o 5 %',47.5]
+};
+const policies = {
+  income: [
+    ['property','Přirážka na drahé investiční nemovitosti',18,'Nový státní příjem by zvýšil náklady na držbu drahých investičních nemovitostí. Část by se mohla promítnout do nájmů.'],
+    ['dividends','Vyšší zdanění dividend a velkých kapitálových výnosů',25,'Vyšší zátěž dopadne na investory a může změnit načasování výplat zisku nebo prodejů aktiv.'],
+    ['inheritance','Daň z dědictví u velkých majetků',12,'Daň by zatížila velké převody majetku. Nelikvidní pozůstalosti by mohly potřebovat odklad nebo splátky.'],
+    ['digital','Odvod z tržeb velkých digitálních platforem',8,'Platformy mohou část odvodu promítnout do cen reklamy nebo poplatků pro prodejce.'],
+    ['assetSale','Prodej státních firem a podílů',250,'Jednorázový peněžní příjem v simulaci. Částka je herní předpoklad. Stát by přišel o část budoucích dividend a vlivu. Česká pošta by dál potřebovala zajištěnou veřejnou službu.'],
+    ['carbonLevy','Poplatek za emise z fosilních paliv',60,'Dražší fosilní paliva by motivovala k úsporám, ale zvýšila by náklady na vytápění a dopravu.'],
+    ['investmentTax','Zdanění zisků po zrušení časového testu',(20+30)*0.15*0.6384,'Daň by dopadla na realizované zisky fyzických osob. Část investorů může prodej odložit, což by snížilo inkaso. Výnos v modelu závisí na předpokládaném objemu zisků.']
+  ],
+  expense: [
+    ['procurement','Společné nákupy státu',-12,'Společné soutěže mohou snížit ceny. Úspora závisí na skutečném objemu soutěžených zakázek.'],
+    ['subsidies','Ukončit vybrané neinvestiční dotace firmám',-16,'Firmy mohou omezit projekty a služby, které financovaly z těchto dotací.'],
+    ['housing','Program dostupného nájemního bydlení',10,'Podpora může zvýšit nabídku nájemních bytů. Výstavba má zpoždění proti prvnímu roku výdajů.'],
+    ['childcare','Rozšířit kapacitu dětských skupin',6,'Více míst může usnadnit návrat rodičů do práce. Program vyžaduje kapacitu poskytovatelů i personál.'],
+    ['carbonDividend','Klimatická dividenda domácnostem',35,'Část výnosu se vrací domácnostem. Paušální platba pomůže s vyššími cenami, ale každé domácnosti pokryje jinou část nákladů.'],
+    ['pensionAge','Postupný posun věku odchodu do důchodu',-15,'Hra ukazuje modelový rok po náběhu reformy. Delší pracovní život snižuje výdaje na penze, ale více zatíží lidi v náročných profesích.'],
+    ['benefitMerge','Sloučení vybraných sociálních dávek',-30,'Společné posuzování dávek zjednoduší správu, ale změna nároku může některým domácnostem snížit podporu.'],
+    ['guaranteedIncome','Garantované příjmové minimum',45,'Stát dorovnává nízké příjmy. Podpora s výdělkem klesá postupně, aby se práce dál vyplácela.'],
+    ['universityContribution','Nižší příspěvek státu veřejným vysokým školám',-(297000*15000*0.85)/billion,'Školy vyberou 15 000 Kč ročně od platícího studenta. Stát o výnos po sociálních úlevách sníží příspěvek školám.'],
+    ['corporateGrantCuts','Omezení tuzemských dotací velkým firmám',-57.33*0.5*0.6,'Úspora nastává po doběhnutí smluv. Některé firmy mohou odložit investice. Rozsah úspory závisí na výběru programů.'],
+    ['motorwayPpp','Předfinancování výstavby dálnice soukromým partnerem',-12/4,'Část výdajů se přesouvá do dalších let. Po otevření dálnice model počítá s platbami státu ve výši 0,9 mld. Kč ročně po dobu 25 let.']
+  ]
+};
+const strategies = {
+  capital: ['Méně danit práci, více majetek a kapitál','Nižší daň z příjmů lidí a odvody. Vyšší zdanění investičních nemovitostí, kapitálových výnosů a velkých dědictví.',{personal:72,socialTax:78},['property','dividends','inheritance']],
+  priorities: ['Chránit školství a obranu','Přidá školství a obraně. Část nákladů pokryje vyšší DPH, omezení vybraných dotací a společné státní nákupy.',{education:52.5,defense:55,vat:85.33},['subsidies','procurement']],
+  savings: ['Šetřit bez zvyšování daní','Omezí výdaje na dopravu, hospodářství a pokladní správu. Přidá společné nákupy a úsporu na vybraných dotacích.',{transport:45,economy:45,treasury:47.5},['procurement','subsidies']],
+  privatization: ['Prodat státní firmy a podíly','Zvaž prodej České pošty, Budvaru a části státního podílu v ČEZ. Další možnosti k posouzení jsou Letiště Praha, ČEPRO, MERO ČR nebo THERMAL-F. Hra přičte jednorázově 250 mld. Kč.',{},['assetSale']],
+  investments: ['Zrušit časový test u investic','Zdaň zisky z prodeje cenných papírů a investičních nemovitostí i po uplynutí časového testu. Výjimky pro vlastní bydlení a malé prodeje cenných papírů zůstávají. Model přidá státu 4,8 mld. Kč ročně.',{},['investmentTax']],
+  tuition: ['Zavést spoluúčast na veřejných vysokých školách','Zaveď poplatek 15 000 Kč ročně se sociálními úlevami a o čistý výnos sniž příspěvek státu školám. Modelová úspora je 3,8 mld. Kč ročně.',{},['universityContribution']],
+  corporateGrants: ['Zrušit velkou část dotací pro korporace','Ukonči 60 % vybraných tuzemských provozních dotací velkým firmám. Modelová úspora po doběhnutí smluv je 17,2 mld. Kč ročně.',{},['corporateGrantCuts']]
+};
+
+const $ = id => document.getElementById(id);
+const formatter = new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1});
+const money = value => formatter.format(value/billion) + ' mld. Kč';
+const signed = value => (value>0?'+':'') + money(value);
+const percent = new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:3});
+const scenario = '2027-vlada-zari-v4';
+const previousScenario = '2027-vlada-zari-v2';
+const groups = {income,expense};
+const expenseIds = new Set(expense.map(([id])=>id));
+const baseline = row => expenseIds.has(row[0]) ? 50 : row[5] ?? 100;
+const rows = [...income,...expense];
+let selected = {};
+let enabled = new Set();
+let beforeStrategy = null;
+let lastStrategyButton = null;
+const allPolicies = [...policies.income,...policies.expense];
+let active = 'income';
+
+function position(row, positions=selected) {
+  return positions[row[0]] ?? baseline(row);
+}
+function amount(row, positions=selected) {
+  return Math.round(row[2]*position(row,positions)/baseline(row));
+}
+function changes(positions=selected, addons=enabled) {
+  return rows.map(row=>({row,delta:amount(row,positions)-row[2]}))
+    .filter(({delta})=>delta!==0)
+    .concat(Object.entries(policies).flatMap(([group,items])=>items.filter(([id])=>addons.has(id)).map(([id,label,value,impact])=>({
+      row:[id,label,0,impact,impact], delta:value*billion, group, policy:true
+    }))))
+    .sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+}
+function budget(positions=selected, addons=enabled) {
+  const sum = group => groups[group].reduce((total,row)=>total+amount(row,positions),0)
+    +policies[group].reduce((total,[id,,value])=>total+(addons.has(id)?value*billion:0),0);
+  const receipts = sum('income');
+  const spending = sum('expense');
+  return {receipts,spending,balance:receipts-spending};
+}
+function load(hash) {
+  const fields = new URLSearchParams(hash.slice(1));
+  if (!fields.has('rozpocet')) return;
+  const version = fields.get('rozpocet');
+  if (version!==scenario && version!==previousScenario && version!=='2027-vlada-zari-v3') {
+    $('link-note').textContent='Tento odkaz pochází ze starší verze hry. Zobrazuje se výchozí vládní návrh.';
+    return;
+  }
+  enabled = new Set(allPolicies.filter(([id])=>fields.get('policy-'+id)==='1').map(([id])=>id));
+  for (const row of rows) {
+    const id = row[0];
+    const value = Number(fields.get(id));
+    if(fields.has(id) && Number.isFinite(value) && value>=0 && value<=100) {
+      const position = version===previousScenario && expenseIds.has(id) ? value/2 : value;
+      selected[id] = position;
+    }
+  }
+  return true;
+}
+function shareUrl() {
+  const fields = new URLSearchParams({rozpocet:scenario});
+  for (const row of rows) if(position(row)!==baseline(row)) fields.set(row[0],position(row));
+  for (const [id] of allPolicies) if(enabled.has(id)) fields.set('policy-'+id,'1');
+  const url = new URL(location.href);
+  url.hash = fields;
+  return url.href;
+}
+function renderCards() {
+  $('cards').setAttribute('aria-labelledby',active+'-tab');
+  $('range-help').textContent = active==='income'
+    ? 'Posuvníky mění částky v Kč. Značka u daňových příjmů označuje vládní návrh na 80 %. U ostatních příjmů je vládní návrh na 100 %.'
+    : '50 % odpovídá vládnímu návrhu. Na 100 % výdaj zdvojnásobíš, na 0 % položku zrušíš.';
+  const cards = groups[active].map(row=>{
+    const [id,label,original] = row;
+    const start = baseline(row);
+    return `<article>
+      <div class="card-head"><div class="category-title"><h3><label for="slider-${id}">${label}</label></h3><div class="category-help"><button type="button" aria-label="Vysvětlení položky ${label}" aria-describedby="help-${id}">?</button></div></div><output for="slider-${id}" id="amount-${id}"></output><p class="help-text" id="help-${id}" role="tooltip">${explanations[id]}</p></div>
+      <div class="label">Vláda ${money(original)} · Tvoje změna <span id="delta-${id}"></span></div>
+      <div class="range-wrap"><input id="slider-${id}" type="range" min="0" max="100" step="${expenseIds.has(id)?0.005:0.01}" value="${position(row)}" data-id="${id}">${start<100?`<i style="left:${start}%"></i>`:''}</div>
+      <div class="range-labels"><span>0 %</span><span id="position-${id}"></span><span>100 %</span></div>
+      <div class="presets"><button type="button" data-preset="${id}" aria-pressed="${position(row)===presets[id][1]}">${presets[id][0]}</button></div>
+    </article>`;
+  }).join('');
+  $('cards').innerHTML = `<div class="cards">${cards}</div>`;
+  groups[active].forEach(renderRow);
+}
+function renderRow(row) {
+  const id = row[0];
+  $('amount-'+id).textContent = money(amount(row));
+  $('delta-'+id).textContent = signed(amount(row)-row[2]);
+  $('position-'+id).textContent = percent.format(position(row))+' %';
+  $('slider-'+id).value=position(row);
+  $('cards').querySelector(`[data-preset="${id}"]`)?.setAttribute('aria-pressed',position(row)===presets[id][1]);
+  $('slider-'+id).setAttribute('aria-valuetext', percent.format(position(row))+' % · '+money(amount(row)));
+}
+function balanced(balance) {
+  return Math.abs(balance)<0.05*billion;
+}
+function balanceSummary(balance) {
+  return balanced(balance)?'Vyrovnaný rozpočet':(balance<0?'Schodek ':'Přebytek ')+money(Math.abs(balance));
+}
+function changeList(items) {
+  return items.slice(0,3).map(({row,delta})=>`<li>${row[1]}: ${signed(delta)}</li>`).join('');
+}
+function renderSharedSummary() {
+  const {balance} = budget();
+  const gain = balance-government.income+government.expense;
+  const items = changes();
+  $('shared-balance').textContent = balanceSummary(balance)+' · '+signed(gain)+' k saldu proti vládnímu návrhu';
+  $('shared-changes').innerHTML = items.length?changeList(items):'<li>Výchozí vládní návrh beze změn.</li>';
+  $('shared-summary').hidden=false;
+}
+function renderTotals() {
+  const {receipts,spending,balance} = budget();
+  const gain = balance-government.income+government.expense;
+  const label = balanced(balance)?'Vyrovnaný rozpočet':balance<0?'Schodek':'Přebytek';
+  const tone = balanced(balance)?'':balance<0?'balance-deficit':'balance-surplus';
+  const impacts = changes();
+  const sale = impacts.find(({row})=>row[0]==='assetSale');
+  const ppp = impacts.find(({row})=>row[0]==='motorwayPpp');
+  const timing = sale||ppp ? `<div class="budget-timing">
+    ${sale?`<p><strong>Jednorázový příjem z prodeje:</strong> ${money(sale.delta)}. Bez něj: ${balanceSummary(balance-sale.delta).toLowerCase()}.</p>`:''}
+    ${ppp?`<p><strong>PPP po otevření:</strong> 0,9 mld. Kč ročně po 25 let. V hraném roce předfinancování snižuje výdaje o ${money(-ppp.delta)}.</p>`:''}
+    </div>` : '';
+  $('totals').innerHTML = `<div class="label ${tone}">${label}</div><div class="number ${tone}">${money(Math.abs(balance))}</div>
+    <div class="change ${gain<0?'negative':''}">${signed(gain)} k saldu proti vládnímu návrhu</div>
+    <table><thead><tr><th>mld. Kč</th><th>Vláda</th><th>Ty</th></tr></thead><tbody>
+    ${[['Příjmy',government.income,receipts],['Výdaje',government.expense,spending],['Saldo',government.income-government.expense,balanced(balance)?0:balance]].map(([name,original,current])=>`<tr><th scope="row">${name}</th><td>${formatter.format(original/billion)}</td><td>${formatter.format(current/billion)}</td></tr>`).join('')}</tbody></table>
+    <p class="label">${balanced(balance)?'Cíl splněn.':balance<0?'K vyrovnání chybí '+money(-balance):'K přesnému vyrovnání zbývá rozdělit '+money(balance)}</p>${timing}`;
+  const higherTaxes = income.filter(row=>baseline(row)<100).reduce((sum,row)=>sum+Math.max(0,amount(row)-row[2]),0);
+  const taxImpact = higherTaxes>=50*billion
+    ? '<div class="impact hot"><strong>Výrazné zvýšení daňových příjmů</strong><p>Pokud vyšší výběr zajistí růst daňové zátěže, může vyvolat protesty domácností, zaměstnanců nebo firem.</p></div>' : '';
+  $('impacts').innerHTML = impacts.length ? taxImpact + impacts.map(({row,delta,policy})=>{
+    const ratio = policy?0:Math.abs(delta)/row[2];
+    const severity = policy?'':ratio>=0.2?'Výrazná změna':ratio>=0.05?'Střední změna':'Mírná změna';
+    return `<div class="impact ${ratio>=0.2?'hot':''}"><strong>${row[1]}: ${signed(delta)}</strong><p>${delta>0?row[3]:row[4]}</p>${severity?`<p class="label">${severity}</p>`:''}</div>`;
+  }).join('') : '<p class="label">Po změně některé položky se tady zobrazí její možné důsledky.</p>';
+}
+function setTab(group,focus=false) {
+  active=group;
+  for(const key of Object.keys(groups)) {
+    const tab = $(key+'-tab');
+    tab.setAttribute('aria-selected',key===group);
+    tab.tabIndex=key===group?0:-1;
+  }
+  renderCards();
+  if(focus) $(group+'-tab').focus();
+}
+for (const key of Object.keys(groups)) {
+  const tab = $(key+'-tab');
+  tab.onclick=()=>setTab(key);
+  tab.onkeydown=event=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    setTab(event.key==='Home'?'income':event.key==='End'?'expense':key==='income'?'expense':'income',true);
+  };
+}
+$('cards').oninput=event=>{
+  const id=event.target.dataset.id;
+  const row=groups[active].find(item=>item[0]===id);
+  if(!row) return;
+  selected[id]=Number(event.target.value);
+  renderRow(row);
+  renderTotals();
+};
+$('cards').onclick=event=>{
+  const presetButton = event.target.closest('[data-preset]');
+  if(!presetButton) return;
+  const row = groups[active].find(([id])=>id===presetButton.dataset.preset);
+  const target = presets[row[0]][1];
+  selected[row[0]] = position(row)===target ? baseline(row) : target;
+  renderRow(row);
+  renderTotals();
+};
+$('strategies').innerHTML=Object.entries(strategies).map(([id,[name,description,positions,addons]])=>{
+  const options = new Set(addons);
+  const {balance} = budget(positions,options);
+  const gain = balance-government.income+government.expense;
+  return `<section class="strategy-item" aria-labelledby="strategy-${id}"><h3 id="strategy-${id}">${name}</h3>
+    <p class="strategy-delta">${signed(gain)} k saldu proti vládnímu návrhu</p>
+    <p>${description}</p><ul class="strategy-changes">${changeList(changes(positions,options))}</ul>
+    <button type="button" data-strategy="${id}" aria-label="Použít strategii: ${name}">Použít strategii</button></section>`;
+}).join('');
+$('strategies').onclick=event=>{
+  const button=event.target.closest('[data-strategy]');
+  if(!button) return;
+  const [name,,positions,addons]=strategies[button.dataset.strategy];
+  beforeStrategy={selected:{...selected},enabled:new Set(enabled)};
+  lastStrategyButton=button;
+  selected={...positions};
+  enabled=new Set(addons);
+  renderCards();
+  renderTotals();
+  $('strategy-status').textContent='Použita strategie: '+name+'.';
+  button.after($('undo-strategy'));
+  $('undo-strategy').hidden=false;
+};
+$('undo-strategy').onclick=()=>{
+  if(!beforeStrategy) return;
+  ({selected,enabled}=beforeStrategy);
+  beforeStrategy=null;
+  $('undo-strategy').hidden=true;
+  lastStrategyButton.focus();
+  lastStrategyButton=null;
+  renderCards();
+  renderTotals();
+  $('strategy-status').textContent='Předchozí návrh byl obnoven.';
+};
+$('reset').onclick=()=>{
+  selected={};
+  enabled.clear();
+  beforeStrategy=null;
+  lastStrategyButton=null;
+  $('undo-strategy').hidden=true;
+  $('strategy-status').textContent='';
+  history.replaceState(null,'',location.href.split('#')[0]);
+  $('link-note').textContent='';
+  $('shared-summary').hidden=true;
+  renderCards();
+  renderTotals();
+};
+function proposalText() {
+  const {receipts,spending,balance} = budget();
+  const edits = changes().map(({row,delta,group,policy})=>
+    '- '+row[1]+' ('+(group==='expense'||expenseIds.has(row[0])?'výdaje':'příjmy')+'): '
+      +(policy?signed(delta):money(amount(row))+' ('+signed(delta)+')')
+  );
+  return [
+    'Dobrý den,',
+    '',
+    'posílám svůj alternativní návrh státního rozpočtu na rok 2027 vytvořený v simulátoru Daňové dvojče (https://www.danovedvojce.cz).',
+    '',
+    'Příjmy: '+money(receipts),
+    'Výdaje: '+money(spending),
+    'Saldo: '+signed(balance),
+    'Saldo vládního návrhu: '+signed(government.income-government.expense),
+    '',
+    'Změny proti vládnímu návrhu:',
+    ...(edits.length?edits:['Výchozí návrh beze změn.']),
+    '',
+    'S pozdravem'
+  ].join('\r\n');
+}
+
+$('open-share').onclick=()=>{
+  const proposal = proposalText();
+  $('share').value=shareUrl();
+  $('proposal-text').value=proposal;
+  $('send-proposal').href='mailto:podatelna@mf.gov.cz?subject='
+    +encodeURIComponent('Alternativní návrh státního rozpočtu na rok 2027')
+    +'&body='+encodeURIComponent(proposal);
+  $('copy-status').textContent='';
+  $('result').showModal();
+};
+const dialog = $('result');
+let startedOutside = false;
+function outsideDialog(event) {
+  const bounds=dialog.getBoundingClientRect();
+  return event.target===dialog && (event.clientX<bounds.left || event.clientX>bounds.right
+    || event.clientY<bounds.top || event.clientY>bounds.bottom);
+}
+dialog.onpointerdown=event=>{startedOutside=outsideDialog(event);};
+dialog.onclick=event=>{
+  if(startedOutside && outsideDialog(event)) dialog.close();
+  startedOutside=false;
+};
+$('copy').onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText($('share').value);
+    $('copy-status').textContent='Odkaz zkopírován.';
+  } catch {
+    $('share').focus();
+    $('share').select();
+    $('copy-status').textContent='Odkaz je označený. Zkopíruj ho klávesovou zkratkou.';
+  }
+};
+if(load(location.hash)) renderSharedSummary();
+renderCards();
+renderTotals();
+</script>
+</html>
